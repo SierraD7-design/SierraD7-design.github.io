@@ -110,11 +110,15 @@
     .hero figure { position: sticky; top: 110px; margin: 0; }
 
     .hero h1 {
-      font-size: clamp(5.5rem, 14vw, 10.5rem);
-      line-height: 0.9;
+      font-size: 72px;
+      line-height: 1;
       margin: 0 0 28px;
     }
-    .hero h1 span { color: var(--rose); }
+    .hero h1 .highlight {
+      background: linear-gradient(180deg, transparent 45%, #F0D3DB 45%);
+      padding: 0 0.08em;
+    }
+    .hero h1 .dot { color: var(--rose); background: none; }
 
     .intro-copy { max-width: 62ch; margin-bottom: 8px; }
     .intro-copy p { margin: 0 0 18px; line-height: 1.78; }
@@ -400,7 +404,7 @@
     @media (max-width: 760px) {
       .hero-grid { grid-template-columns: 1fr; gap: 40px; }
       .hero figure { position: static; }
-      .hero h1 { font-size: clamp(4.8rem, 20vw, 7.5rem); margin-top: 0; }
+      .hero h1 { font-size: 72px; margin-top: 0; }
       .media-slide { grid-template-columns: 1fr; padding: 28px 24px; gap: 24px; min-height: 0; }
       .media-cover { max-width: 220px; }
       .media-nav { flex-wrap: wrap; }
@@ -429,7 +433,7 @@
     <div class="wrap hero-grid">
       <div>
         <!-- EDIT: your name and intro -->
-        <h1>Sierra<span>.</span></h1>
+        <h1><span class="highlight">Sierra</span><span class="dot">.</span></h1>
 
         <div class="intro-copy">
           <p>Hi, I’m Sierra. I recently graduated from the University of North Carolina at Chapel Hill, moved to New Haven, Connecticut, and started teaching middle school history.</p>
