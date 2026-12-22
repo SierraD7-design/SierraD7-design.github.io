@@ -265,6 +265,15 @@
       color: var(--olive);
       line-height: 1.8;
     }
+    .media-cover.has-photo { padding: 0; overflow: hidden; }
+    .media-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.88) sepia(0.06) contrast(1.02);
+    }
+    .media-link { font-size: 0.88rem; font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--rose); }
     .media-type {
       display: inline-block;
       font-size: 0.72rem;
@@ -483,12 +492,15 @@
       <div class="media-shell">
         <div class="media-track" id="media-track">
           <article class="media-slide">
-            <div class="media-cover"><span>Album / podcast<br>cover</span></div>
+            <div class="media-cover has-photo">
+              <img src="photos/soft-white-underbelly.jpg" alt="Soft White Underbelly logo" loading="lazy" decoding="async">
+            </div>
             <div>
               <p class="media-type">Listening</p>
-              <h3 class="media-title">Album or podcast title</h3>
-              <p class="media-maker">Artist or host name</p>
-              <p class="media-note">A short note about why it's on repeat right now.</p>
+              <h3 class="media-title">Soft White Underbelly</h3>
+              <p class="media-maker">Mark Laita</p>
+              <p class="media-note">I've always found Mark Laita's work captivating. Soft White Underbelly captures the many versions of the human condition. Recently I've listened to interviews of Hunter Biden, Nate Soares, and Nathan Apffel.</p>
+              <p style="margin:16px 0 0;"><a class="media-link" href="https://www.youtube.com/@SoftWhiteUnderbelly" target="_blank" rel="noopener">Watch / listen ↗</a></p>
             </div>
           </article>
 
