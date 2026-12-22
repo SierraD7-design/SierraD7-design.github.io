@@ -359,15 +359,15 @@
         </div>
       </div>
 
-      <!-- EDIT: add or reorder photos in the photos/ folder and update the slides below -->
+      <!-- EDIT: add or reorder photos in the photos/ folder and update the slides/captions below -->
       <figure>
         <div class="carousel" aria-label="Photo carousel">
           <button class="carousel-btn prev" type="button" aria-label="Previous photo">&#8249;</button>
           <div class="carousel-track" id="photo-track">
-            <figure class="slide"><img src="photos/IMG_0178.jpg" alt="Photo of Sierra" loading="eager" decoding="async"></figure>
-            <figure class="slide"><img src="photos/IMG_4298.jpg" alt="Photo of Sierra" loading="lazy" decoding="async"></figure>
-            <figure class="slide"><img src="photos/IMG_3383.jpg" alt="Photo of Sierra" loading="lazy" decoding="async"></figure>
-            <figure class="slide"><img src="photos/IMG_2488.jpg" alt="Photo of Sierra" loading="lazy" decoding="async"></figure>
+            <figure class="slide"><img src="photos/IMG_3383.jpg" alt="Sierra at graduation from UNC Chapel Hill" loading="eager" decoding="async"></figure>
+            <figure class="slide"><img src="photos/IMG_2488.jpg" alt="Sierra seeing Times Square for the first time" loading="lazy" decoding="async"></figure>
+            <figure class="slide"><img src="photos/IMG_0178.jpg" alt="Sierra on an adventure in Connecticut" loading="lazy" decoding="async"></figure>
+            <figure class="slide"><img src="photos/IMG_4298.jpg" alt="Sierra having fun in New Haven" loading="lazy" decoding="async"></figure>
           </div>
           <button class="carousel-btn next" type="button" aria-label="Next photo">&#8250;</button>
           <div class="carousel-dots" id="photo-dots" aria-label="Choose photo">
@@ -377,7 +377,7 @@
             <button class="dot" type="button" aria-label="Go to photo 4"></button>
           </div>
         </div>
-        <figcaption class="caption">A few moments.</figcaption>
+        <figcaption class="caption" id="photo-caption">Graduating from UNC Chapel Hill</figcaption>
       </figure>
     </div>
   </header>
@@ -480,6 +480,13 @@
       var dots = Array.prototype.slice.call(document.querySelectorAll('#photo-dots .dot'));
       var prev = document.querySelector('.carousel-btn.prev');
       var next = document.querySelector('.carousel-btn.next');
+      var caption = document.getElementById('photo-caption');
+      var captions = [
+        'Graduating from UNC Chapel Hill',
+        'My first time seeing Times Square',
+        'Adventures in Connecticut',
+        'Fun in New Haven'
+      ];
 
       function index() {
         return Math.round(track.scrollLeft / track.clientWidth);
@@ -494,6 +501,7 @@
       function sync() {
         var i = index();
         dots.forEach(function (dot, n) { dot.classList.toggle('active', n === i); });
+        if (caption && captions[i]) { caption.textContent = captions[i]; }
       }
 
       prev.addEventListener('click', function () { goTo(index() - 1); });
