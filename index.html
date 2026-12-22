@@ -250,14 +250,13 @@
       aspect-ratio: 4 / 5;
       max-width: 280px;
       border: 1px solid var(--line);
-      background:
-        linear-gradient(160deg, rgba(163, 95, 112, 0.28), transparent 58%),
-        linear-gradient(20deg, rgba(100, 106, 80, 0.24), transparent 60%),
-        #efe8da;
-      display: grid;
-      place-items: center;
+      background: #efe8da;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 24px;
       text-align: center;
+      overflow: hidden;
     }
     .media-cover span {
       font-size: 0.72rem;
@@ -266,11 +265,12 @@
       color: var(--olive);
       line-height: 1.8;
     }
-    .media-cover.has-photo { padding: 18px; overflow: hidden; background: #f3eee6; }
+    .media-cover.has-photo { padding: 14px; }
     .media-cover img {
       width: 100%;
       height: 100%;
       object-fit: contain;
+      object-position: center;
       display: block;
       filter: saturate(0.88) sepia(0.06) contrast(1.02);
     }
