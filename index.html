@@ -214,35 +214,101 @@
 
     .rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
 
-    /* ---------- featured ---------- */
-    .featured { padding: 72px 0 84px; }
-    .featured-grid {
+    /* ---------- media shelf ---------- */
+    .media { padding: 72px 0 84px; border-top: 1px solid var(--line); }
+    .media-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; flex-wrap: wrap; }
+    .media-head .section-title { margin-bottom: 0; }
+    .media-intro { max-width: 44ch; margin: 0; font-size: 0.96rem; color: var(--olive); }
+    .media-shell {
+      position: relative;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .media-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .media-track::-webkit-scrollbar { display: none; }
+    .media-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      padding: 42px 72px;
+      min-height: 260px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 56px;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 40px;
       align-items: center;
     }
-    /* EDIT: replace with your own image */
-    .feature-image {
-      aspect-ratio: 5 / 4;
-      background:
-        linear-gradient(135deg, rgba(163, 95, 112, 0.22), transparent 60%),
-        var(--paper);
+    .media-cover {
+      aspect-ratio: 4 / 5;
+      max-width: 280px;
       border: 1px solid var(--line);
+      background:
+        linear-gradient(160deg, rgba(163, 95, 112, 0.28), transparent 58%),
+        linear-gradient(20deg, rgba(100, 106, 80, 0.24), transparent 60%),
+        #efe8da;
       display: grid;
       place-items: center;
-      padding: 20px;
+      padding: 24px;
       text-align: center;
     }
-    .feature-image span {
-      font-size: 0.75rem;
-      letter-spacing: 0.14em;
+    .media-cover span {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--olive);
+      line-height: 1.8;
     }
-    .featured h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; margin: 0 0 18px; }
-    .featured p { max-width: 42ch; margin: 0 0 24px; }
-    .read-more { font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--rose); }
+    .media-type {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--olive);
+      margin-bottom: 14px;
+    }
+    .media-title { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 10px; line-height: 1.1; }
+    .media-maker { margin: 0 0 18px; font-style: italic; color: var(--olive); }
+    .media-note { margin: 0; max-width: 38ch; font-size: 0.98rem; }
+    .media-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 18px;
+    }
+    .media-arrows { display: flex; gap: 10px; }
+    .media-arrow {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--plum);
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .media-arrow:hover { border-color: var(--rose); color: var(--rose); }
+    .media-dots { display: flex; gap: 10px; align-items: center; }
+    .media-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: 0;
+      padding: 0;
+      background: rgba(56, 39, 51, 0.2);
+      cursor: pointer;
+    }
+    .media-dot.active { background: var(--rose); transform: scale(1.2); }
+    .media-count { font-size: 0.8rem; color: var(--olive); letter-spacing: 0.08em; }
 
     /* ---------- sections ---------- */
     section.block { padding: 72px 0; border-top: 1px solid var(--line); }
@@ -322,10 +388,12 @@
     footer a { text-decoration: none; }
 
     @media (max-width: 760px) {
-      .hero-grid, .featured-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
       .hero figure { position: static; }
       .hero h1 { font-size: clamp(4rem, 18vw, 6rem); margin-top: 0; }
-      .portrait { max-width: 360px; }
+      .media-slide { grid-template-columns: 1fr; padding: 28px 24px; gap: 24px; min-height: 0; }
+      .media-cover { max-width: 220px; }
+      .media-nav { flex-wrap: wrap; }
     }
 
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -340,6 +408,7 @@
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#writing">Writing</a>
+        <a href="#media">Media</a>
         <a href="https://sierralowder.substack.com" target="_blank" rel="noopener">Substack</a>
         <a href="#contact">Contact</a>
       </div>
@@ -400,18 +469,62 @@
     </div>
   </section>
 
-  <section class="featured">
+  <section class="media" id="media">
     <div class="wrap">
-      <p class="label">Featured piece</p>
-      <div class="featured-grid">
-        <!-- EDIT: swap this for a real image of your featured work -->
-        <div class="feature-image"><span>Featured image goes here</span></div>
+      <div class="media-head">
         <div>
-          <!-- EDIT: your featured piece -->
-          <h2>Something worth slowing down for.</h2>
-          <p>A short description of your featured project or piece — what it is, why you made it, and what you learned. Keep it to a few lines and let the image do the rest.</p>
-          <a class="read-more" href="#projects">Read more →</a>
+          <p class="label">Now enjoying</p>
+          <h2 class="section-title">Media</h2>
         </div>
+        <p class="media-intro">A small shelf of what I'm listening to, watching, and reading lately.</p>
+      </div>
+
+      <!-- EDIT: replace these placeholders with your real picks -->
+      <div class="media-shell">
+        <div class="media-track" id="media-track">
+          <article class="media-slide">
+            <div class="media-cover"><span>Album / podcast<br>cover</span></div>
+            <div>
+              <p class="media-type">Listening</p>
+              <h3 class="media-title">Album or podcast title</h3>
+              <p class="media-maker">Artist or host name</p>
+              <p class="media-note">A short note about why it's on repeat right now.</p>
+            </div>
+          </article>
+
+          <article class="media-slide">
+            <div class="media-cover"><span>Film / show<br>poster</span></div>
+            <div>
+              <p class="media-type">Watching</p>
+              <h3 class="media-title">Film or show title</h3>
+              <p class="media-maker">Director or creator</p>
+              <p class="media-note">A line or two about what you loved, noticed, or can't stop thinking about.</p>
+            </div>
+          </article>
+
+          <article class="media-slide">
+            <div class="media-cover"><span>Book<br>cover</span></div>
+            <div>
+              <p class="media-type">Reading</p>
+              <h3 class="media-title">Book title</h3>
+              <p class="media-maker">Author name</p>
+              <p class="media-note">What drew you in, or a thought it's left you with.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-nav" aria-label="Media carousel controls">
+        <div class="media-arrows">
+          <button class="media-arrow media-prev" type="button" aria-label="Previous item">&#8249;</button>
+          <button class="media-arrow media-next" type="button" aria-label="Next item">&#8250;</button>
+        </div>
+        <div class="media-dots" id="media-dots" aria-label="Choose media item">
+          <button class="media-dot active" type="button" aria-label="Go to item 1"></button>
+          <button class="media-dot" type="button" aria-label="Go to item 2"></button>
+          <button class="media-dot" type="button" aria-label="Go to item 3"></button>
+        </div>
+        <p class="media-count" id="media-count">1 / 3</p>
       </div>
     </div>
   </section>
@@ -509,6 +622,41 @@
       dots.forEach(function (dot, i) {
         dot.addEventListener('click', function () { goTo(i); });
       });
+      track.addEventListener('scroll', function () { window.requestAnimationFrame(sync); });
+      window.addEventListener('resize', sync);
+      sync();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var track = document.getElementById('media-track');
+      if (!track) { return; }
+      var slides = Array.prototype.slice.call(track.querySelectorAll('.media-slide'));
+      var dots = Array.prototype.slice.call(document.querySelectorAll('.media-dot'));
+      var prev = document.querySelector('.media-prev');
+      var next = document.querySelector('.media-next');
+      var count = document.getElementById('media-count');
+
+      function index() {
+        return Math.round(track.scrollLeft / track.clientWidth);
+      }
+
+      function goTo(i) {
+        var max = slides.length - 1;
+        var target = Math.max(0, Math.min(i, max));
+        track.scrollTo({ left: target * track.clientWidth, behavior: 'smooth' });
+      }
+
+      function sync() {
+        var i = index();
+        dots.forEach(function (dot, n) { dot.classList.toggle('active', n === i); });
+        if (count) { count.textContent = (i + 1) + ' / ' + slides.length; }
+      }
+
+      prev.addEventListener('click', function () { goTo(index() - 1); });
+      next.addEventListener('click', function () { goTo(index() + 1); });
+      dots.forEach(function (dot, i) { dot.addEventListener('click', function () { goTo(i); }); });
       track.addEventListener('scroll', function () { window.requestAnimationFrame(sync); });
       window.addEventListener('resize', sync);
       sync();
