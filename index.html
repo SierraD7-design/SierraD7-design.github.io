@@ -105,8 +105,8 @@
       align-items: start;
     }
 
-    /* keep the portrait in view while the long intro is read */
-    .hero figure { position: sticky; top: 110px; }
+    /* keep the photos in view while the intro is read */
+    .hero figure { position: sticky; top: 110px; margin: 0; }
 
     .hero h1 {
       font-size: clamp(4.5rem, 12vw, 8.5rem);
@@ -122,30 +122,83 @@
     .hero-links { display: flex; gap: 22px; flex-wrap: wrap; font-size: 0.9rem; }
     .hero-links a { font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--rose); }
 
-    /* EDIT: replace this whole block with <img src="portrait.jpg" alt="A candid portrait of me"> */
-    .portrait {
+    .carousel {
+      position: relative;
       aspect-ratio: 4 / 5;
       border-radius: 2px;
-      background:
-        linear-gradient(150deg, rgba(163, 95, 112, 0.35), transparent 55%),
-        linear-gradient(20deg, rgba(100, 106, 80, 0.28), transparent 60%),
-        var(--paper);
+      overflow: hidden;
       border: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+    .slide {
+      flex: 0 0 100%;
+      height: 100%;
+      margin: 0;
+      scroll-snap-align: start;
+      position: relative;
+    }
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.9) sepia(0.08) contrast(1.02) brightness(1.01);
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 246, 239, 0.7);
+      background: rgba(56, 39, 51, 0.35);
+      color: var(--paper);
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
       display: grid;
       place-items: center;
-      text-align: center;
-      padding: 24px;
+      z-index: 2;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
     }
-    .portrait span {
-      font-size: 0.75rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--olive);
+    .carousel-btn:hover { background: rgba(56, 39, 51, 0.6); }
+    .carousel-btn.prev { left: 14px; }
+    .carousel-btn.next { right: 14px; }
+    .carousel-dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      z-index: 2;
     }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: 0;
+      padding: 0;
+      background: rgba(250, 246, 239, 0.55);
+      cursor: pointer;
+    }
+    .dot.active { background: var(--paper); transform: scale(1.2); }
+
     /* when you add a real photo */
-    .portrait.has-photo,
     .feature-image.has-photo { padding: 0; }
-    .portrait img,
     .feature-image img {
       width: 100%;
       height: 100%;
@@ -306,10 +359,25 @@
         </div>
       </div>
 
-      <!-- EDIT: swap the .portrait div for <img src="portrait.jpg" alt="A candid portrait of me"> -->
-      <figure style="margin:0;">
-        <div class="portrait has-photo"><img src="portrait.jpeg" alt="A candid portrait of Sierra"></div>
-        <figcaption class="caption">Natural light, warm tones, candid.</figcaption>
+      <!-- EDIT: add or reorder photos in the photos/ folder and update the slides below -->
+      <figure>
+        <div class="carousel" aria-label="Photo carousel">
+          <button class="carousel-btn prev" type="button" aria-label="Previous photo">&#8249;</button>
+          <div class="carousel-track" id="photo-track">
+            <figure class="slide"><img src="photos/IMG_0178.jpg" alt="Photo of Sierra" loading="eager" decoding="async"></figure>
+            <figure class="slide"><img src="photos/IMG_4298.jpg" alt="Photo of Sierra" loading="lazy" decoding="async"></figure>
+            <figure class="slide"><img src="photos/IMG_3383.jpg" alt="Photo of Sierra" loading="lazy" decoding="async"></figure>
+            <figure class="slide"><img src="photos/IMG_2488.jpg" alt="Photo of Sierra" loading="lazy" decoding="async"></figure>
+          </div>
+          <button class="carousel-btn next" type="button" aria-label="Next photo">&#8250;</button>
+          <div class="carousel-dots" id="photo-dots" aria-label="Choose photo">
+            <button class="dot active" type="button" aria-label="Go to photo 1"></button>
+            <button class="dot" type="button" aria-label="Go to photo 2"></button>
+            <button class="dot" type="button" aria-label="Go to photo 3"></button>
+            <button class="dot" type="button" aria-label="Go to photo 4"></button>
+          </div>
+        </div>
+        <figcaption class="caption">A few moments.</figcaption>
       </figure>
     </div>
   </header>
@@ -403,6 +471,41 @@
   <footer>
     <div class="wrap">Made by Sierra · <a href="#top">Back to top ↑</a></div>
   </footer>
+
+  <script>
+    (function () {
+      var track = document.getElementById('photo-track');
+      if (!track) { return; }
+      var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+      var dots = Array.prototype.slice.call(document.querySelectorAll('#photo-dots .dot'));
+      var prev = document.querySelector('.carousel-btn.prev');
+      var next = document.querySelector('.carousel-btn.next');
+
+      function index() {
+        return Math.round(track.scrollLeft / track.clientWidth);
+      }
+
+      function goTo(i) {
+        var max = slides.length - 1;
+        var target = Math.max(0, Math.min(i, max));
+        track.scrollTo({ left: target * track.clientWidth, behavior: 'smooth' });
+      }
+
+      function sync() {
+        var i = index();
+        dots.forEach(function (dot, n) { dot.classList.toggle('active', n === i); });
+      }
+
+      prev.addEventListener('click', function () { goTo(index() - 1); });
+      next.addEventListener('click', function () { goTo(index() + 1); });
+      dots.forEach(function (dot, i) {
+        dot.addEventListener('click', function () { goTo(i); });
+      });
+      track.addEventListener('scroll', function () { window.requestAnimationFrame(sync); });
+      window.addEventListener('resize', sync);
+      sync();
+    })();
+  </script>
 
   <script>
     (function () {
